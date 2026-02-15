@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あなたを山崎実業の製品に例えると診断</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: white;
+        max-width: 600px;
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .header {
+        background: black;
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+
+    .header p {
+        margin-top: 15px;
+        font-size: 14px;
+        opacity: 0.8;
+        line-height: 1.6;
+    }
+
+    .content {
+        padding: 40px 30px;
+    }
+
+    .question-section {
+        display: none;
+    }
+
+    .question-section.active {
+        display: block;
+        animation: fadeIn 0.5s;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .question-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .progress {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+
+    .progress-dot {
+        flex: 1;
+        height: 4px;
+        background: #e0e0e0;
+        border-radius: 2px;
+        transition: background 0.3s;
+    }
+
+    .progress-dot.completed {
+        background: black;
+    }
+
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .option-btn {
+        background: white;
+        border: 2px solid #e0e0e0;
+        padding: 20px;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-align: left;
+    }
+
+    .option-btn:hover {
+        border-color: black;
+        transform: translateX(5px);
+    }
+
+    .start-btn {
+        background: black;
+        color: white;
+        border: none;
+        padding: 18px 40px;
+        font-size: 16px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+
+    .start-btn:hover {
+        background: #333;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .result-section {
+        display: none;
+        text-align: center;
+    }
+
+    .result-section.active {
+        display: block;
+        animation: fadeIn 0.5s;
+    }
+
+    .result-type {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: black;
+    }
+
+    .result-description {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 30px;
+        padding: 0 10px;
+    }
+
+    .product-recommendation {
+        background: #f9f9f9;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .product-recommendation h3 {
+        font-size: 16px;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .product-link {
+        display: inline-block;
+        background: black;
+        color: white;
+        text-decoration: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 14px;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+
+    .product-link:hover {
+        background: #333;
+        transform: translateY(-2px);
+    }
+
+    .share-btn {
+        background: #1DA1F2;
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        font-size: 15px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+        margin-top: 10px;
+    }
+
+    .share-btn:hover {
+        background: #1a8cd8;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(29, 161, 242, 0.3);
+    }
+
+    .share-btn::before {
+        content: '𝕏 ';
+        font-weight: bold;
+    }
+
+    .restart-btn {
+        background: white;
+        color: black;
+        border: 2px solid black;
+        padding: 12px 30px;
+        font-size: 14px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 15px;
+    }
+
+    .restart-btn:hover {
+        background: black;
+        color: white;
+    }
+
+    @media (max-width: 480px) {
+        .header h1 {
+            font-size: 20px;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .question-title {
+            font-size: 16px;
+        }
+
+        .result-type {
+            font-size: 24px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>あなたを山崎実業の製品に例えると診断</h1>
+            <p>いくつかの質問に答えて、あなたにぴったりの山崎実業製品を見つけましょう</p>
+        </div>
+
+```
+    <div class="content">
+        <!-- スタート画面 -->
+        <div id="start-section">
+            <button class="start-btn" onclick="startQuiz()">診断スタート</button>
+        </div>
+
+        <!-- 質問セクション -->
+        <div id="questions-container"></div>
+
+        <!-- 結果セクション -->
+        <div class="result-section" id="result-section">
+            <div class="result-type" id="result-type"></div>
+            <div class="result-description" id="result-description"></div>
+            <div class="product-recommendation">
+                <h3>おすすめのアイテム</h3>
+                <a href="#" id="product-link" class="product-link" target="_blank">Amazonで見る</a>
+            </div>
+            <button class="share-btn" onclick="shareToTwitter()">結果をシェアする</button>
+            <br>
+            <button class="restart-btn" onclick="restartQuiz()">もう一度診断する</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "Q1. 休日の過ごし方は？",
+            options: [
+                { text: "家でゆっくり過ごす", scores: { tower: 2, magnet: 1, dish: 2, hook: 0 } },
+                { text: "外出してアクティブに", scores: { tower: 0, magnet: 1, dish: 0, hook: 2 } }
+            ]
+        },
+        {
+            question: "Q2. 整理整頓は得意？",
+            options: [
+                { text: "とても得意！常にきれい", scores: { tower: 2, magnet: 2, dish: 1, hook: 1 } },
+                { text: "必要最低限はする", scores: { tower: 1, magnet: 1, dish: 1, hook: 1 } },
+                { text: "苦手かも...", scores: { tower: 0, magnet: 0, dish: 2, hook: 2 } }
+            ]
+        },
+        {
+            question: "Q3. モノを選ぶ基準は？",
+            options: [
+                { text: "機能性重視", scores: { tower: 2, magnet: 1, dish: 0, hook: 2 } },
+                { text: "デザイン重視", scores: { tower: 1, magnet: 2, dish: 2, hook: 0 } },
+                { text: "コスパ重視", scores: { tower: 0, magnet: 1, dish: 1, hook: 1 } }
+            ]
+        },
+        {
+            question: "Q4. 部屋の雰囲気は？",
+            options: [
+                { text: "ミニマルでシンプル", scores: { tower: 2, magnet: 2, dish: 0, hook: 1 } },
+                { text: "温かみのあるナチュラル", scores: { tower: 0, magnet: 0, dish: 2, hook: 1 } },
+                { text: "実用的でコンパクト", scores: { tower: 1, magnet: 1, dish: 1, hook: 2 } }
+            ]
+        }
+    ];
+
+    const results = {
+        tower: {
+            type: "タワーシリーズタイプ",
+            description: "あなたはスタイリッシュで洗練された「タワーシリーズ」タイプ！シンプルで機能的なデザインを好み、空間を美しく保つことを大切にする人です。無駄を省いたミニマルな暮らしが似合います。",
+            productName: "tower ディッシュラック",
+            productUrl: "https://www.amazon.co.jp/s?k=山崎実業+tower+ディッシュラック"
+        },
+        magnet: {
+            type: "マグネット収納タイプ",
+            description: "あなたは柔軟で賢い「マグネット収納」タイプ！空間を有効活用し、アイデア次第で暮らしを便利にする工夫が得意です。見た目もすっきり、使い勝手も抜群な生活を実現できる人です。",
+            productName: "マグネット バスルームラック",
+            productUrl: "https://www.amazon.co.jp/s?k=山崎実業+マグネット+ラック"
+        },
+        dish: {
+            type: "トスカシリーズタイプ",
+            description: "あなたは温かみのある「トスカシリーズ」タイプ！ナチュラルで優しい雰囲気を大切にし、日常に癒しを求める人です。木のぬくもりを感じるアイテムで、心地よい空間作りが得意です。",
+            productName: "tosca キッチン収納",
+            productUrl: "https://www.amazon.co.jp/s?k=山崎実業+tosca"
+        },
+        hook: {
+            type: "フック＆ハンガータイプ",
+            description: "あなたは実用的でフレキシブルな「フック＆ハンガー」タイプ！シンプルで使いやすさを重視し、どんな場面でも活躍できる適応力の高い人です。コンパクトで便利な暮らしが得意です。",
+            productName: "戸棚下多目的フック",
+            productUrl: "https://www.amazon.co.jp/s?k=山崎実業+フック"
+        }
+    };
+
+    let currentQuestion = 0;
+    let scores = { tower: 0, magnet: 0, dish: 0, hook: 0 };
+
+    function startQuiz() {
+        document.getElementById('start-section').style.display = 'none';
+        currentQuestion = 0;
+        scores = { tower: 0, magnet: 0, dish: 0, hook: 0 };
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+
+        const questionData = questions[currentQuestion];
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question-section active';
+
+        let progressHTML = '<div class="progress">';
+        for (let i = 0; i < questions.length; i++) {
+            progressHTML += `<div class="progress-dot ${i < currentQuestion ? 'completed' : ''}"></div>`;
+        }
+        progressHTML += '</div>';
+
+        questionDiv.innerHTML = `
+            ${progressHTML}
+            <div class="question-title">${questionData.question}</div>
+            <div class="options">
+                ${questionData.options.map((option, index) => `
+                    <button class="option-btn" onclick="selectAnswer(${index})">
+                        ${option.text}
+                    </button>
+                `).join('')}
+            </div>
+        `;
+
+        container.appendChild(questionDiv);
+    }
+
+    function selectAnswer(optionIndex) {
+        const selectedScores = questions[currentQuestion].options[optionIndex].scores;
+        
+        for (let key in selectedScores) {
+            scores[key] += selectedScores[key];
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            renderQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('questions-container').style.display = 'none';
+        
+        let maxScore = 0;
+        let resultType = 'tower';
+        
+        for (let key in scores) {
+            if (scores[key] > maxScore) {
+                maxScore = scores[key];
+                resultType = key;
+            }
+        }
+
+        const result = results[resultType];
+        document.getElementById('result-type').textContent = result.type;
+        document.getElementById('result-description').textContent = result.description;
+        document.getElementById('product-link').href = result.productUrl;
+        document.getElementById('result-section').classList.add('active');
+
+        window.currentResultType = result.type;
+    }
+
+    function shareToTwitter() {
+        const resultType = window.currentResultType || 'タワーシリーズタイプ';
+        const text = `診断結果は${resultType}でした！ #山崎実業診断`;
+        const url = encodeURIComponent(window.location.href);
+        const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`;
+        window.open(twitterUrl, '_blank');
+    }
+
+    function restartQuiz() {
+        document.getElementById('result-section').classList.remove('active');
+        document.getElementById('questions-container').style.display = 'block';
+        startQuiz();
+    }
+</script>
+```
+
+</body>
+</html>
