@@ -467,7 +467,27 @@ const questions = [
 ];
 
 // ══════════════════════════════════════════════════
-//  結果データ（Amazon実リンク設定済み）
+//  Amazonアソシエイト設定
+// ══════════════════════════════════════════════════
+const ASSOCIATE_TAG = "otaku093-22";
+
+// タイプごとの検索キーワード
+const AMAZON_KEYWORDS = {
+    A: "山崎実業 ディスプレイラック 推し活",
+    B: "山崎実業 隠す収納 キャスター",
+    C: "山崎実業 マグネット収納 浮かせる",
+    D: "山崎実業 ゲーム機収納 ケーブルボックス",
+    DEFAULT: "山崎実業 推し活収納"
+};
+
+// アソシエイトタグ付きAmazon検索URLを生成する関数
+function buildAmazonUrl(type) {
+    const keyword = AMAZON_KEYWORDS[type] || AMAZON_KEYWORDS.DEFAULT;
+    return "https://www.amazon.co.jp/s?k=" + encodeURIComponent(keyword) + "&tag=" + ASSOCIATE_TAG;
+}
+
+// ══════════════════════════════════════════════════
+//  結果データ
 // ══════════════════════════════════════════════════
 const results = {
     A: {
@@ -481,9 +501,7 @@ const results = {
             "山崎実業のウォールラック・towerシリーズシェルフで、祭壇をもっと美しく・もっと映えさせましょう。"
         ],
         productName: "towerシリーズ ウォールラック / リビング収納",
-        tags: ["ウォールラック", "コレクションシェルフ", "飾り棚", "壁面収納"],
-        // Amazon公式ストア「tower リビング」カテゴリ
-        amazonUrl: "https://www.amazon.co.jp/stores/page/C3238EFC-5671-4F11-A3B3-CBFE35F2C7F5"
+        tags: ["ウォールラック", "コレクションシェルフ", "飾り棚", "壁面収納"]
     },
     B: {
         label: "Bタイプ",
@@ -496,9 +514,7 @@ const results = {
             "山崎実業のベッド下収納やキャスター付きワゴンで、瞬時に隠せる＆いつでも取り出せる最強の隠蔽インフラを構築しましょう。"
         ],
         productName: "towerシリーズ ベッド下収納 / 蓋付きワゴン",
-        tags: ["ベッド下収納", "蓋付きワゴン", "キャスター付き", "隠せる収納"],
-        // Amazon検索：山崎実業 ベッド下 ソファ下 収納
-        amazonUrl: "https://www.amazon.co.jp/s?k=%E5%B1%B1%E5%B4%8E%E5%AE%9F%E6%A5%AD+%E3%83%99%E3%83%83%E3%83%89%E4%B8%8B+%E5%8F%8E%E7%B4%8D+tower&i=kitchen"
+        tags: ["ベッド下収納", "蓋付きワゴン", "キャスター付き", "隠せる収納"]
     },
     C: {
         label: "Cタイプ",
@@ -511,9 +527,7 @@ const results = {
             "山崎実業の「浮かせる収納」やマグネット式アイテムで、掃除ストレスを最小化しながら推し活に全集中しましょう。"
         ],
         productName: "towerシリーズ マグネット収納 / 浮かせる収納",
-        tags: ["マグネット収納", "浮かせる収納", "吊り下げ", "床なしシステム"],
-        // Amazon検索：山崎実業 マグネット 浮かせる収納
-        amazonUrl: "https://www.amazon.co.jp/s?k=%E5%B1%B1%E5%B4%8E%E5%AE%9F%E6%A5%AD+%E3%83%9E%E3%82%B0%E3%83%8D%E3%83%83%E3%83%88+%E6%B5%AE%E3%81%8B%E3%81%9B%E3%82%8B+%E5%8F%8E%E7%B4%8D+tower&i=kitchen"
+        tags: ["マグネット収納", "浮かせる収納", "吊り下げ", "床なしシステム"]
     },
     D: {
         label: "Dタイプ",
@@ -526,9 +540,7 @@ const results = {
             "山崎実業のケーブルボックス・デスク下収納ラックで配線地獄から脱出。推しもゲームも快適に楽しめる環境を構築しましょう。"
         ],
         productName: "smartシリーズ デスク下ケーブル＆ルーター収納ラック",
-        tags: ["ケーブルボックス", "デスク下ラック", "ルーター収納", "配線整理"],
-        // Amazon実商品ページ：デスク下ケーブル&ルーター収納ラック スマート（B09BFFD8BB）
-        amazonUrl: "https://www.amazon.co.jp/dp/B09BFFD8BB"
+        tags: ["ケーブルボックス", "デスク下ラック", "ルーター収納", "配線整理"]
     }
 };
 
@@ -626,8 +638,8 @@ function showResult() {
     const tagsEl = document.getElementById("product-tags");
     tagsEl.innerHTML = r.tags.map(t => `<span class="product-tag">${t}</span>`).join("");
 
-    // Amazonリンク
-    document.getElementById("amazon-link").href = r.amazonUrl;
+    // Amazonリンク（アソシエイトタグ付きURLを動的生成）
+    document.getElementById("amazon-link").href = buildAmazonUrl(winner);
 
     show("result-screen");
 }
