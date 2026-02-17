@@ -1,345 +1,671 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>オタク部屋タイプ診断 | 山崎実業で推し活を最適化</title>
+    <title>オタク部屋タイプ診断 | オシャレ収納で推し活を最適化</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
-        
-        body {
-            font-family: 'Noto Sans JP', sans-serif;
+        :root {
+            --ink: #0a0a0a;
+            --paper: #f7f5f0;
+            --accent: #e8e0d0;
+            --red: #c0392b;
         }
-        
-        .fade-in {
-            animation: fadeIn 0.5s ease-in;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .option-btn {
-            transition: all 0.3s ease;
-        }
-        
-        .option-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        
-        .progress-bar {
-            transition: width 0.3s ease;
-        }
-        
-        .result-card {
-            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
-        }
-    </style>
+
+```
+    * { box-sizing: border-box; }
+
+    body {
+        font-family: 'Noto Sans JP', sans-serif;
+        background-color: var(--paper);
+        color: var(--ink);
+        min-height: 100vh;
+    }
+
+    /* ── ノイズテクスチャ背景 ── */
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .screen { position: relative; z-index: 1; }
+
+    /* ── タイポグラフィ ── */
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+
+    /* ── カード ── */
+    .card {
+        background: #fff;
+        border: 1.5px solid #e0ddd6;
+        border-radius: 4px;
+        box-shadow: 6px 6px 0px #0a0a0a14;
+    }
+
+    /* ── 選択肢ボタン ── */
+    .opt-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: #fff;
+        border: 1.5px solid #d0cdc6;
+        border-radius: 4px;
+        padding: 1rem 1.25rem;
+        font-family: 'Noto Sans JP', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.12s;
+        line-height: 1.5;
+    }
+    .opt-btn:hover {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 #0a0a0a80;
+    }
+    .opt-btn:active {
+        transform: translate(0, 0);
+        box-shadow: none;
+    }
+
+    /* ── プログレスバー ── */
+    .progress-track {
+        height: 3px;
+        background: #e0ddd6;
+        border-radius: 0;
+        overflow: visible;
+    }
+    .progress-fill {
+        height: 100%;
+        background: var(--ink);
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── フェードイン ── */
+    .fade-in {
+        animation: fadein 0.35s ease both;
+    }
+    @keyframes fadein {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 結果バッジ ── */
+    .type-badge {
+        display: inline-block;
+        background: var(--ink);
+        color: #fff;
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 0.06em;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2px;
+    }
+
+    /* ── Amazonボタン ── */
+    .btn-amazon {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #FF9900;
+        color: var(--ink);
+        font-weight: 900;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.75rem;
+        border-radius: 4px;
+        border: 1.5px solid #cc7700;
+        text-decoration: none;
+        transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+        box-shadow: 3px 3px 0 #0a0a0a30;
+    }
+    .btn-amazon:hover {
+        background: #e68a00;
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 #0a0a0a40;
+    }
+
+    /* ── Xボタン ── */
+    .btn-x {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 900;
+        font-size: 1rem;
+        padding: 0.9rem 2rem;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.12s, box-shadow 0.12s;
+        box-shadow: 3px 3px 0 #0a0a0a50;
+    }
+    .btn-x:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 #0a0a0a60;
+    }
+
+    /* ── やり直しボタン ── */
+    .btn-retry {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: transparent;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 0.75rem 2rem;
+        border-radius: 4px;
+        border: 1.5px solid var(--ink);
+        cursor: pointer;
+        width: 100%;
+        transition: background 0.15s, color 0.15s;
+    }
+    .btn-retry:hover {
+        background: var(--ink);
+        color: #fff;
+    }
+
+    /* ── スタートボタン ── */
+    .btn-start {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 900;
+        font-size: 1.05rem;
+        padding: 1rem 3rem;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.12s, box-shadow 0.12s;
+        box-shadow: 4px 4px 0 #0a0a0a50;
+        letter-spacing: 0.05em;
+    }
+    .btn-start:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 #0a0a0a60;
+    }
+
+    /* ── タイプ別カラーアクセント ── */
+    .type-A .accent-line { background: #2c7a7b; }
+    .type-B .accent-line { background: #553c9a; }
+    .type-C .accent-line { background: #c05621; }
+    .type-D .accent-line { background: #2b6cb0; }
+
+    .type-A .result-icon-bg { background: #e6fffa; border-color: #81e6d9; }
+    .type-B .result-icon-bg { background: #faf5ff; border-color: #d6bcfa; }
+    .type-C .result-icon-bg { background: #fffaf0; border-color: #fbd38d; }
+    .type-D .result-icon-bg { background: #ebf8ff; border-color: #90cdf4; }
+
+    .result-icon-bg {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        border: 2px solid;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 1rem;
+    }
+
+    /* ── 区切り線 ── */
+    .divider {
+        border: none;
+        border-top: 1.5px solid #e0ddd6;
+        margin: 1.5rem 0;
+    }
+
+    /* ── 商品タグ ── */
+    .product-tag {
+        display: inline-block;
+        background: #f0ede8;
+        border: 1px solid #d0cdc6;
+        border-radius: 2px;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin: 0.2rem;
+    }
+
+    /* ── レスポンシブ ── */
+    @media (max-width: 640px) {
+        .btn-start { padding: 0.9rem 2rem; }
+    }
+</style>
+```
+
 </head>
-<body class="bg-gray-50 min-h-screen">
-    
-    <!-- スタート画面 -->
-    <div id="start-screen" class="container mx-auto px-4 py-12 max-w-2xl">
-        <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12 text-center fade-in">
-            <h1 class="text-3xl md:text-4xl font-black mb-4 text-gray-900">
-                あなたのオタク部屋<br>タイプ診断
-            </h1>
-            <p class="text-gray-600 mb-2">supported by 山崎実業</p>
-            <div class="w-20 h-1 bg-black mx-auto mb-8"></div>
-            
-            <div class="bg-gray-50 rounded-xl p-6 mb-8 text-left">
-                <p class="text-gray-700 leading-relaxed mb-4">
-                    グッズが増えすぎて床が見えない…<br>
-                    でも推しのためなら仕方ない…<br>
-                    そんなあなたに最適な山崎実業アイテムを診断します。
-                </p>
-                <p class="text-sm text-gray-500">
-                    ⏱️ 所要時間：約2分 / 📝 全8問
-                </p>
-            </div>
-            
-            <button onclick="startQuiz()" class="bg-black text-white px-12 py-4 rounded-full text-lg font-bold hover:bg-gray-800 transition-all transform hover:scale-105 shadow-lg">
-                診断スタート
+
+<body>
+
+<!-- ════════════════════════════════════════
+     スタート画面
+════════════════════════════════════════ -->
+
+<div id="start-screen" class="screen min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-xl">
+        <div class="card p-8 md:p-12 fade-in">
+
+```
+        <!-- ヘッダー -->
+        <div class="text-center mb-8">
+            <h1 class="font-display text-5xl md:text-6xl leading-none mb-2 tracking-wide">OTAKU ROOM<br>TYPE DIAGNOSIS</h1>
+            <p class="text-xl font-black mt-2">オタク部屋タイプ診断</p>
+            <div class="w-12 h-[2px] bg-black mx-auto mt-4"></div>
+        </div>
+
+        <!-- 説明 -->
+        <div class="bg-gray-50 border border-gray-200 rounded p-5 mb-8 text-sm leading-relaxed text-gray-700 space-y-2">
+            <p>🛍️ グッズが増えすぎて床が見えない…でも推しのためなら仕方ない…</p>
+            <p>🧹 そんなあなたの部屋を救う<strong>オシャレ収納アイテム</strong>を診断します。</p>
+            <p class="text-gray-400 text-xs mt-3 pt-3 border-t border-gray-200">⏱️ 全8問・約2分 / 辛辣さMAX・愛もMAX</p>
+        </div>
+
+        <div class="text-center">
+            <button onclick="startQuiz()" class="btn-start">
+                診断スタート →
             </button>
         </div>
+
     </div>
+</div>
+```
 
-    <!-- 質問画面 -->
-    <div id="quiz-screen" class="container mx-auto px-4 py-8 max-w-2xl hidden">
-        <!-- プログレスバー -->
-        <div class="mb-8">
-            <div class="flex justify-between items-center mb-2">
-                <span class="text-sm font-bold text-gray-700">質問 <span id="current-q">1</span> / 8</span>
-                <span class="text-sm text-gray-500" id="progress-text">0%</span>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-2">
-                <div id="progress-bar" class="progress-bar bg-black h-2 rounded-full" style="width: 0%"></div>
-            </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     質問画面
+════════════════════════════════════════ -->
+
+<div id="quiz-screen" class="screen hidden min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-xl">
+
+```
+    <!-- プログレス -->
+    <div class="mb-6">
+        <div class="flex justify-between items-baseline mb-2">
+            <span class="font-display text-2xl" id="q-num">Q.1</span>
+            <span class="text-xs text-gray-400 font-bold" id="q-fraction">1 / 8</span>
         </div>
-
-        <!-- 質問カード -->
-        <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-10 fade-in">
-            <h2 id="question-text" class="text-xl md:text-2xl font-bold mb-8 text-gray-900 leading-relaxed"></h2>
-            <div id="options-container" class="space-y-4"></div>
-        </div>
-    </div>
-
-    <!-- 結果画面 -->
-    <div id="result-screen" class="container mx-auto px-4 py-8 max-w-3xl hidden">
-        <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12 fade-in">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl md:text-4xl font-black mb-4 text-gray-900">診断結果</h2>
-                <div class="w-20 h-1 bg-black mx-auto"></div>
-            </div>
-
-            <div class="result-card rounded-xl p-8 mb-8">
-                <div class="text-center mb-6">
-                    <div id="result-emoji" class="text-6xl mb-4"></div>
-                    <h3 id="result-type" class="text-2xl md:text-3xl font-black text-gray-900 mb-2"></h3>
-                    <p id="result-subtitle" class="text-gray-600 font-bold"></p>
-                </div>
-                
-                <div class="bg-white rounded-lg p-6 mb-6">
-                    <p id="result-description" class="text-gray-700 leading-relaxed whitespace-pre-line"></p>
-                </div>
-
-                <div class="bg-gray-900 text-white rounded-lg p-6">
-                    <h4 class="font-bold text-lg mb-3 flex items-center">
-                        <span class="mr-2">🏆</span>
-                        あなたにおすすめの山崎実業
-                    </h4>
-                    <p id="result-product" class="text-gray-200 mb-4"></p>
-                    <a href="#" id="amazon-link" target="_blank" class="inline-block bg-white text-black px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition-all">
-                        Amazonでチェックする →
-                    </a>
-                </div>
-            </div>
-
-            <!-- シェアボタン -->
-            <div class="space-y-4">
-                <button onclick="shareToX()" class="w-full bg-black text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-800 transition-all flex items-center justify-center gap-3">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                    Xで結果をポストする
-                </button>
-                
-                <button onclick="restartQuiz()" class="w-full bg-gray-100 text-gray-900 px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-200 transition-all">
-                    もう一度診断する
-                </button>
-            </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-bar" style="width:0%"></div>
         </div>
     </div>
 
-    <script>
-        // 質問データ
-        const questions = [
-            {
-                question: "グッズを買うとき、置き場所を考えてから買う？",
-                options: [
-                    { text: "ちゃんと考えて買う（えらい）", type: "A", score: 2 },
-                    { text: "届いてから絶望する", type: "B", score: 2 },
-                    { text: "保存用と観賞用で2つ買う", type: "A", score: 3 },
-                    { text: "考えるより先に指がポチってる", type: "C", score: 2 }
-                ]
-            },
-            {
-                question: "あなたの部屋の床、今どんな状態？",
-                options: [
-                    { text: "床が見えてる（奇跡）", type: "A", score: 1 },
-                    { text: "グッズの海に沈没中", type: "C", score: 3 },
-                    { text: "ベッド周りだけは死守してる", type: "B", score: 2 },
-                    { text: "足の踏み場を探すゲーム状態", type: "C", score: 2 }
-                ]
-            },
-            {
-                question: "推しグッズの「見せ方」へのこだわりは？",
-                options: [
-                    { text: "祭壇建築にこだわる派", type: "A", score: 3 },
-                    { text: "推しは心の中に（物理的には隠す）", type: "B", score: 3 },
-                    { text: "とりあえず積む。タワー型収納", type: "C", score: 2 },
-                    { text: "見せたいけど技術がない", type: "A", score: 1 }
-                ]
-            },
-            {
-                question: "ケーブル類の状況を正直に教えて。",
-                options: [
-                    { text: "絡まりまくりのスパゲッティ", type: "D", score: 3 },
-                    { text: "一応まとめてはいる", type: "D", score: 1 },
-                    { text: "ケーブル？何それ？", type: "A", score: 0 },
-                    { text: "充電器が行方不明になりがち", type: "C", score: 2 }
-                ]
-            },
-            {
-                question: "親や来客が来るとき、どう対処する？",
-                options: [
-                    { text: "見せびらかす（誇り高きオタク）", type: "A", score: 2 },
-                    { text: "全部クローゼットに押し込む", type: "B", score: 3 },
-                    { text: "布をかぶせて「何もない」顔", type: "B", score: 2 },
-                    { text: "「入るな」の結界を張る", type: "C", score: 1 }
-                ]
-            },
-            {
-                question: "掃除の頻度、正直に言ってみて。",
-                options: [
-                    { text: "週1でちゃんとやる", type: "A", score: 1 },
-                    { text: "月1…いや、推しの誕生日前", type: "C", score: 3 },
-                    { text: "ゴミの日だけは頑張る", type: "C", score: 2 },
-                    { text: "掃除って何？（末期）", type: "C", score: 3 }
-                ]
-            },
-            {
-                question: "理想の部屋のイメージは？",
-                options: [
-                    { text: "韓国インテリア風の洗練空間", type: "A", score: 2 },
-                    { text: "一般人に見せても大丈夫な部屋", type: "B", score: 2 },
-                    { text: "効率重視！動線完璧な部屋", type: "C", score: 2 },
-                    { text: "ゲーミング＆オタク部屋全開", type: "D", score: 3 }
-                ]
-            },
-            {
-                question: "山崎実業に求める最優先事項は？",
-                options: [
-                    { text: "映える！インスタに上げたい", type: "A", score: 3 },
-                    { text: "とにかく隠したい", type: "B", score: 3 },
-                    { text: "掃除がラクになるやつ", type: "C", score: 3 },
-                    { text: "配線やガジェット整理", type: "D", score: 3 }
-                ]
-            }
-        ];
+    <!-- 質問カード -->
+    <div class="card p-7 md:p-9 fade-in" id="quiz-card">
+        <h2 id="question-text" class="text-lg md:text-xl font-black mb-7 leading-snug"></h2>
+        <div id="options-container" class="space-y-3"></div>
+    </div>
 
-        let currentQuestion = 0;
-        let answers = { A: 0, B: 0, C: 0, D: 0 };
+</div>
+```
 
-        // 結果タイプ
-        const results = {
-            A: {
-                emoji: "✨",
-                type: "祭壇建築士タイプ",
-                subtitle: "〜 推しを美しく飾りたい美意識系オタク 〜",
-                description: `あなたは「見せる収納」のプロ。推しグッズは芸術作品として扱い、ライティングや配置にまでこだわる美意識の高いオタクです。\n\nSNSに祭壇を上げるとき、背景に生活感が映り込むのが許せないタイプ。でも現実はグッズが増えすぎてカオス化してません？\n\n山崎実業のタワー型シェルフやウォールラックで、あなたの祭壇をもっと美しく、もっと映えさせましょう。`,
-                product: "towerシリーズ / コレクションシェルフ / ウォールラック",
-                amazonUrl: "#"
-            },
-            B: {
-                emoji: "🕵️",
-                type: "隠蔽工作員タイプ",
-                subtitle: "〜 親バレ回避のプロフェッショナル 〜",
-                description: `あなたは「隠す収納」のスペシャリスト。親や一般人が来ると、推しグッズを瞬時に消し去る忍者のような存在です。\n\n「これ何？」って聞かれるのが一番のストレス。推しへの愛は誰よりも深いのに、それを隠さなきゃいけない切なさ…わかります。\n\n山崎実業のベッド下収納やキャスター付きワゴンで、瞬時に隠せる＆取り出せる最強システムを構築しましょう。`,
-                product: "ベッド下収納 / 隠せるワゴン / 扉付きラック",
-                amazonUrl: "#"
-            },
-            C: {
-                emoji: "🦥",
-                type: "ズボラ効率厨タイプ",
-                subtitle: "〜 掃除嫌いだけど推し活は全力 〜",
-                description: `あなたは「とにかくラクしたい」派。掃除機をかけるのはダルいけど、推しの新グッズはチェック済み。\n\n床に物を置きたくない、掃除の手間を減らしたい、でも金と時間は推しに使いたい…その気持ち、100%理解できます。\n\n山崎実業の「浮かせる収納」やマグネット式アイテムで、掃除ストレスを最小化しながら、推し活に全集中しましょう。`,
-                product: "マグネット収納 / 浮かせる収納 / 吊り下げラック",
-                amazonUrl: "#"
-            },
-            D: {
-                emoji: "🎮",
-                type: "ケーブル地獄タイプ",
-                subtitle: "〜 ガジェットとゲームに囲まれた戦士 〜",
-                description: `あなたの部屋は配線のジャングル。PC、ゲーム機、充電ケーブル、イヤホン…もはや何がどこに繋がってるか不明。\n\nゲームしながら推し活、配信見ながら作業、そんなマルチタスク系オタクのあなたには、デスク周りの最適化が急務です。\n\n山崎実業のケーブルボックスやデスク周り収納で、配線地獄から脱出。推しもゲームも快適に楽しめる環境を作りましょう。`,
-                product: "ケーブルボックス / デスク下ラック / ゲーム機収納",
-                amazonUrl: "#"
-            }
-        };
+</div>
 
-        // クイズ開始
-        function startQuiz() {
-            document.getElementById('start-screen').classList.add('hidden');
-            document.getElementById('quiz-screen').classList.remove('hidden');
-            showQuestion();
+<!-- ════════════════════════════════════════
+     結果画面
+════════════════════════════════════════ -->
+
+<div id="result-screen" class="screen hidden min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-2xl">
+        <div class="card p-7 md:p-10 fade-in" id="result-card">
+
+```
+        <!-- ラベル -->
+        <p class="text-xs font-bold tracking-[0.25em] text-gray-400 uppercase mb-5 text-center">診断結果 — RESULT</p>
+
+        <!-- アクセントライン -->
+        <div class="accent-line h-1 w-16 mx-auto mb-7 rounded-full"></div>
+
+        <!-- アイコン＆タイプ名 -->
+        <div class="text-center mb-6">
+            <div class="result-icon-bg"><span id="result-emoji"></span></div>
+            <div class="mb-2">
+                <span class="type-badge" id="result-badge">Aタイプ</span>
+            </div>
+            <h2 id="result-type" class="text-2xl md:text-3xl font-black mt-2 leading-tight"></h2>
+            <p id="result-subtitle" class="text-gray-500 text-sm font-bold mt-1"></p>
+        </div>
+
+        <hr class="divider">
+
+        <!-- 説明文 -->
+        <div class="text-sm md:text-base leading-relaxed text-gray-800 space-y-3 mb-6" id="result-description"></div>
+
+        <hr class="divider">
+
+        <!-- おすすめ商品 -->
+        <div class="mb-7">
+            <p class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-3">🏆 あなたへのおすすめ</p>
+            <p class="font-black text-base mb-3" id="result-product-name"></p>
+            <div id="product-tags" class="mb-5"></div>
+            <a id="amazon-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-amazon">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.1.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 0 1-4.445.572c-2.557 0-5.004-.51-7.34-1.53-1.164-.51-2.232-1.15-3.204-1.92-.27-.214-.306-.376-.12-.58zm6.97-6.28a2.235 2.235 0 0 1 .467-1.49c.327-.42.786-.7 1.375-.84l1.293-.288c.047-.012.192-.04.435-.09.244-.05.408-.098.492-.145v-.41c0-.53-.088-.896-.265-1.1-.177-.204-.463-.306-.856-.306-.29 0-.54.08-.75.24-.21.16-.34.39-.39.688l-1.77-.195c.106-.603.42-1.06.944-1.37.523-.31 1.143-.465 1.858-.465.776 0 1.398.198 1.865.592.467.394.7.975.7 1.742v3.248c0 .408.04.784.122 1.128H9.68a2.9 2.9 0 0 1-.094-.7c-.2.26-.46.465-.787.618-.327.153-.682.23-1.066.23-.6 0-1.074-.172-1.42-.516-.344-.344-.516-.79-.516-1.34zm2.04-.195c.266 0 .5-.063.704-.19.203-.127.36-.3.47-.52.11-.22.165-.462.165-.728v-.418c-.11.062-.267.118-.47.168l-.563.126c-.275.062-.48.155-.616.278a.6.6 0 0 0-.207.47c0 .214.063.376.19.487.126.11.3.165.52.165l.006-.04zM18.24 12.01l-1.793.248c-.048-.295-.17-.52-.368-.676-.198-.155-.462-.232-.79-.232-.394 0-.705.09-.932.27-.226.182-.34.444-.34.788 0 .306.1.537.298.693.2.155.524.268.973.34l.808.13c.79.124 1.368.37 1.735.74.366.37.55.864.55 1.483 0 .56-.145 1.04-.435 1.44a2.75 2.75 0 0 1-1.206.918c-.516.213-1.104.32-1.763.32-.97 0-1.74-.21-2.313-.63-.572-.42-.906-1.02-.998-1.8l1.9-.22c.067.367.228.644.484.83.256.185.596.278 1.02.278.435 0 .78-.092 1.035-.277.256-.185.384-.44.384-.762 0-.285-.098-.507-.295-.663-.197-.157-.504-.267-.92-.33l-.77-.12c-.786-.12-1.36-.372-1.72-.758-.36-.385-.54-.88-.54-1.484 0-.55.14-1.02.418-1.405.28-.386.664-.678 1.155-.877.49-.2 1.055-.3 1.692-.3.934 0 1.67.202 2.205.607.536.405.855.985.957 1.74z"/>
+                </svg>
+                Amazonで今すぐチェック →
+            </a>
+        </div>
+
+        <hr class="divider">
+
+        <!-- シェア＆やり直し -->
+        <div class="space-y-3">
+            <button onclick="shareToX()" class="btn-x">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                Xで結果をポストする
+            </button>
+            <button onclick="restartQuiz()" class="btn-retry">
+                ↺ もう一度診断する
+            </button>
+        </div>
+
+    </div>
+</div>
+```
+
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  質問データ
+// ══════════════════════════════════════════════════
+const questions = [
+    {
+        q: "グッズを買うとき、置き場所を考えてから買う？",
+        opts: [
+            { text: "ちゃんと考えてから買う（えらい）",     type: "A", s: 3 },
+            { text: "届いてから床を見て絶望する",           type: "C", s: 2 },
+            { text: "保存用と観賞用で2個買う（猛者）",       type: "A", s: 2 },
+            { text: "考える前に指がポチってる",               type: "C", s: 3 }
+        ]
+    },
+    {
+        q: "部屋の床、今どんな状態？",
+        opts: [
+            { text: "床が見えてる（奇跡体験）",             type: "A", s: 1 },
+            { text: "グッズの海。足の踏み場なし",           type: "C", s: 3 },
+            { text: "ベッド周りだけは死守している",         type: "B", s: 2 },
+            { text: "どこに何があるか把握してる（天才）",   type: "D", s: 1 }
+        ]
+    },
+    {
+        q: "推しグッズの「見せ方」、どこまでこだわる？",
+        opts: [
+            { text: "祭壇建築に全力を尽くす",               type: "A", s: 3 },
+            { text: "推しは心の中に（物理的には隠す）",     type: "B", s: 3 },
+            { text: "とりあえず積む。タワー型が得意",       type: "C", s: 2 },
+            { text: "映えを目指すけど技術が追いつかない",   type: "A", s: 1 }
+        ]
+    },
+    {
+        q: "あなたの部屋のケーブル事情は？",
+        opts: [
+            { text: "カオス。スパゲッティ状態",             type: "D", s: 3 },
+            { text: "一応まとめてはいる（たぶん）",         type: "D", s: 1 },
+            { text: "PC？ゲーム機？何台あるか分からない",   type: "D", s: 2 },
+            { text: "ケーブルって何？（非電子機器オタク）", type: "A", s: 0 }
+        ]
+    },
+    {
+        q: "親や来客が来るとき、どう対応する？",
+        opts: [
+            { text: "見せびらかす（誇り高きオタク）",       type: "A", s: 2 },
+            { text: "全部クローゼットに叩き込む",           type: "B", s: 3 },
+            { text: "布をかぶせて「何もない」顔",           type: "B", s: 2 },
+            { text: "そもそも人を部屋に入れない",           type: "C", s: 1 }
+        ]
+    },
+    {
+        q: "掃除機をかける頻度を正直に言ってみて。",
+        opts: [
+            { text: "週1でちゃんとやる（聖人）",            type: "A", s: 1 },
+            { text: "推しの誕生日前だけやる",               type: "C", s: 3 },
+            { text: "ゴミ袋がいっぱいになったら",           type: "C", s: 2 },
+            { text: "掃除機……持ってない",                  type: "C", s: 3 }
+        ]
+    },
+    {
+        q: "理想の部屋のイメージは？",
+        opts: [
+            { text: "SNSに上げられる推し活部屋",            type: "A", s: 3 },
+            { text: "一般人に見せても引かれない部屋",        type: "B", s: 3 },
+            { text: "掃除ゼロで清潔に見える部屋",           type: "C", s: 3 },
+            { text: "デュアルモニター完備のゲーミング空間",  type: "D", s: 3 }
+        ]
+    },
+    {
+        q: "オシャレ収納に何を一番求める？",
+        opts: [
+            { text: "映えるシェルフ・ウォールラック",       type: "A", s: 3 },
+            { text: "隠せる収納・扉付きワゴン",             type: "B", s: 3 },
+            { text: "浮かせる収納・マグネット系",           type: "C", s: 3 },
+            { text: "ケーブルボックス・配線整理",           type: "D", s: 3 }
+        ]
+    }
+];
+
+// ══════════════════════════════════════════════════
+//  結果データ（Amazon実リンク設定済み）
+// ══════════════════════════════════════════════════
+const results = {
+    A: {
+        label: "Aタイプ",
+        emoji: "✨",
+        type: "祭壇建築士タイプ",
+        subtitle: "〜 推しを美しく飾りたい美意識系オタク 〜",
+        desc: [
+            "あなたは「見せる収納」のプロ。推しグッズは芸術作品として扱い、ライティングや配置にまでこだわる美意識の高いオタクです。",
+            "SNSに祭壇を上げるとき、背景に生活感が映り込むのが許せないタイプ。でも現実はグッズが増えすぎてカオス化してませんか？辛口で言うと、あなたには「飾りたい欲」に「収納量」が追いついていない問題があります。",
+            "山崎実業のウォールラック・towerシリーズシェルフで、祭壇をもっと美しく・もっと映えさせましょう。"
+        ],
+        productName: "towerシリーズ ウォールラック / リビング収納",
+        tags: ["ウォールラック", "コレクションシェルフ", "飾り棚", "壁面収納"],
+        // Amazon公式ストア「tower リビング」カテゴリ
+        amazonUrl: "https://www.amazon.co.jp/stores/page/C3238EFC-5671-4F11-A3B3-CBFE35F2C7F5"
+    },
+    B: {
+        label: "Bタイプ",
+        emoji: "🕵️",
+        type: "隠蔽工作員タイプ",
+        subtitle: "〜 親バレ回避のプロフェッショナル 〜",
+        desc: [
+            "あなたは「隠す収納」のスペシャリスト。親や一般人が来た瞬間に、推しグッズを瞬時に消し去る忍者のような存在です。",
+            "「これ何？」って聞かれるのが最大のストレス。推しへの愛は誰よりも深いのに、それを隠さなきゃいけない切なさ……わかります。でも「布をかぶせる」は卒業の時期では？辛口で言うと、あなたには「本格的な隠蔽システム」が必要です。",
+            "山崎実業のベッド下収納やキャスター付きワゴンで、瞬時に隠せる＆いつでも取り出せる最強の隠蔽インフラを構築しましょう。"
+        ],
+        productName: "towerシリーズ ベッド下収納 / 蓋付きワゴン",
+        tags: ["ベッド下収納", "蓋付きワゴン", "キャスター付き", "隠せる収納"],
+        // Amazon検索：山崎実業 ベッド下 ソファ下 収納
+        amazonUrl: "https://www.amazon.co.jp/s?k=%E5%B1%B1%E5%B4%8E%E5%AE%9F%E6%A5%AD+%E3%83%99%E3%83%83%E3%83%89%E4%B8%8B+%E5%8F%8E%E7%B4%8D+tower&i=kitchen"
+    },
+    C: {
+        label: "Cタイプ",
+        emoji: "🦥",
+        type: "ズボラ効率厨タイプ",
+        subtitle: "〜 掃除嫌いだけど推し活には全力 〜",
+        desc: [
+            "あなたは「とにかくラクしたい」派。掃除機をかけるのはダルいけど、推しの新グッズは発売日0時にチェック済み。",
+            "床に物を置きたくない、掃除の手間を減らしたい、でも時間とお金は推しに使いたい……その気持ち、100%理解できます。辛口で言うと、今のあなたの部屋は「努力ゼロ・成果ゼロ」の状態です。",
+            "山崎実業の「浮かせる収納」やマグネット式アイテムで、掃除ストレスを最小化しながら推し活に全集中しましょう。"
+        ],
+        productName: "towerシリーズ マグネット収納 / 浮かせる収納",
+        tags: ["マグネット収納", "浮かせる収納", "吊り下げ", "床なしシステム"],
+        // Amazon検索：山崎実業 マグネット 浮かせる収納
+        amazonUrl: "https://www.amazon.co.jp/s?k=%E5%B1%B1%E5%B4%8E%E5%AE%9F%E6%A5%AD+%E3%83%9E%E3%82%B0%E3%83%8D%E3%83%83%E3%83%88+%E6%B5%AE%E3%81%8B%E3%81%9B%E3%82%8B+%E5%8F%8E%E7%B4%8D+tower&i=kitchen"
+    },
+    D: {
+        label: "Dタイプ",
+        emoji: "🎮",
+        type: "ケーブル地獄タイプ",
+        subtitle: "〜 ガジェットとゲームに囲まれた戦士 〜",
+        desc: [
+            "あなたの部屋は配線のジャングル。PC、ゲーム機、充電ケーブル、イヤホン……もはや何がどこに繋がってるか不明な状態です。",
+            "ゲームしながら推し活、配信見ながら作業、そんなマルチタスク系オタクのあなたには「デスク周りの最適化」が急務。辛口で言うと、あなたのケーブルは今や生き物のように自己増殖しています。早急に対処してください。",
+            "山崎実業のケーブルボックス・デスク下収納ラックで配線地獄から脱出。推しもゲームも快適に楽しめる環境を構築しましょう。"
+        ],
+        productName: "smartシリーズ デスク下ケーブル＆ルーター収納ラック",
+        tags: ["ケーブルボックス", "デスク下ラック", "ルーター収納", "配線整理"],
+        // Amazon実商品ページ：デスク下ケーブル&ルーター収納ラック スマート（B09BFFD8BB）
+        amazonUrl: "https://www.amazon.co.jp/dp/B09BFFD8BB"
+    }
+};
+
+// ══════════════════════════════════════════════════
+//  ステート
+// ══════════════════════════════════════════════════
+let currentQ = 0;
+let scores = { A: 0, B: 0, C: 0, D: 0 };
+let finalType = null;
+
+// ══════════════════════════════════════════════════
+//  クイズ制御
+// ══════════════════════════════════════════════════
+function startQuiz() {
+    currentQ = 0;
+    scores = { A: 0, B: 0, C: 0, D: 0 };
+    finalType = null;
+    show("quiz-screen");
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const total = questions.length;
+    const pct   = Math.round((currentQ / total) * 100);
+
+    document.getElementById("q-num").textContent      = `Q.${currentQ + 1}`;
+    document.getElementById("q-fraction").textContent = `${currentQ + 1} / ${total}`;
+    document.getElementById("progress-bar").style.width = pct + "%";
+
+    const q   = questions[currentQ];
+    const card = document.getElementById("quiz-card");
+
+    // フェードアウト → 更新 → フェードイン
+    card.style.opacity = "0";
+    card.style.transform = "translateY(8px)";
+    setTimeout(() => {
+        document.getElementById("question-text").textContent = q.q;
+        const container = document.getElementById("options-container");
+        container.innerHTML = "";
+        q.opts.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.className = "opt-btn";
+            btn.textContent = opt.text;
+            btn.addEventListener("click", () => selectAnswer(opt));
+            container.appendChild(btn);
+        });
+        card.style.transition = "opacity 0.3s, transform 0.3s";
+        card.style.opacity    = "1";
+        card.style.transform  = "translateY(0)";
+    }, 180);
+}
+
+function selectAnswer(opt) {
+    scores[opt.type] += opt.s;
+    currentQ++;
+    if (currentQ >= questions.length) {
+        showResult();
+    } else {
+        renderQuestion();
+    }
+}
+
+// ══════════════════════════════════════════════════
+//  結果表示
+// ══════════════════════════════════════════════════
+function showResult() {
+    // 最高スコアを判定
+    let maxS = -1;
+    let winner = "A";
+    for (const t in scores) {
+        if (scores[t] > maxS) { maxS = scores[t]; winner = t; }
+    }
+    finalType = winner;
+    const r = results[winner];
+
+    // 結果カードにタイプクラスを付与
+    const rc = document.getElementById("result-card");
+    rc.className = rc.className.replace(/type-[ABCD]/g, "");
+    rc.classList.add("card", "p-7", "md:p-10", "fade-in", `type-${winner}`);
+
+    // 各要素を設定
+    document.getElementById("result-emoji").textContent   = r.emoji;
+    document.getElementById("result-badge").textContent   = r.label;
+    document.getElementById("result-type").textContent    = r.type;
+    document.getElementById("result-subtitle").textContent = r.subtitle;
+
+    // 説明文（段落ごと）
+    const descEl = document.getElementById("result-description");
+    descEl.innerHTML = r.desc.map(p => `<p>${p}</p>`).join("");
+
+    // 商品名
+    document.getElementById("result-product-name").textContent = r.productName;
+
+    // タグ
+    const tagsEl = document.getElementById("product-tags");
+    tagsEl.innerHTML = r.tags.map(t => `<span class="product-tag">${t}</span>`).join("");
+
+    // Amazonリンク
+    document.getElementById("amazon-link").href = r.amazonUrl;
+
+    show("result-screen");
+}
+
+// ══════════════════════════════════════════════════
+//  Xシェア
+// ══════════════════════════════════════════════════
+function shareToX() {
+    const r    = results[finalType];
+    const text = `私のオタク部屋タイプは【${r.type}】でした！ おすすめの山崎実業はコレ！ #山崎実業診断 #オタク収納 #推し活`;
+    const url  = "https://yamazaki-diagnosis.vercel.app";
+    const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    window.open(shareUrl, "_blank", "width=600,height=450,noopener");
+}
+
+// ══════════════════════════════════════════════════
+//  やり直し
+// ══════════════════════════════════════════════════
+function restartQuiz() {
+    show("start-screen");
+}
+
+// ══════════════════════════════════════════════════
+//  画面切り替えヘルパー
+// ══════════════════════════════════════════════════
+function show(id) {
+    ["start-screen", "quiz-screen", "result-screen"].forEach(s => {
+        const el = document.getElementById(s);
+        if (s === id) {
+            el.classList.remove("hidden");
+            el.scrollTop = 0;
+        } else {
+            el.classList.add("hidden");
         }
-
-        // 質問表示
-        function showQuestion() {
-            if (currentQuestion >= questions.length) {
-                showResult();
-                return;
-            }
-
-            const q = questions[currentQuestion];
-            document.getElementById('current-q').textContent = currentQuestion + 1;
-            document.getElementById('progress-text').textContent = Math.round((currentQuestion / questions.length) * 100) + '%';
-            document.getElementById('progress-bar').style.width = (currentQuestion / questions.length) * 100 + '%';
-            document.getElementById('question-text').textContent = q.question;
-
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
-
-            q.options.forEach((option, index) => {
-                const button = document.createElement('button');
-                button.className = 'option-btn w-full bg-white border-2 border-gray-200 hover:border-black rounded-xl p-5 text-left font-bold text-gray-800 hover:bg-gray-50';
-                button.textContent = option.text;
-                button.onclick = () => selectAnswer(option);
-                optionsContainer.appendChild(button);
-            });
-        }
-
-        // 回答選択
-        function selectAnswer(option) {
-            answers[option.type] += option.score;
-            currentQuestion++;
-            
-            // アニメーション
-            document.getElementById('quiz-screen').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('quiz-screen').style.opacity = '1';
-                showQuestion();
-            }, 200);
-        }
-
-        // 結果表示
-        function showResult() {
-            // 最高スコアのタイプを判定
-            let maxScore = 0;
-            let resultType = 'A';
-            for (let type in answers) {
-                if (answers[type] > maxScore) {
-                    maxScore = answers[type];
-                    resultType = type;
-                }
-            }
-
-            const result = results[resultType];
-            
-            document.getElementById('quiz-screen').classList.add('hidden');
-            document.getElementById('result-screen').classList.remove('hidden');
-            
-            document.getElementById('result-emoji').textContent = result.emoji;
-            document.getElementById('result-type').textContent = result.type;
-            document.getElementById('result-subtitle').textContent = result.subtitle;
-            document.getElementById('result-description').textContent = result.description;
-            document.getElementById('result-product').textContent = result.product;
-            document.getElementById('amazon-link').href = result.amazonUrl;
-
-            // 結果をセッションに保存
-            sessionStorage.setItem('resultType', result.type);
-        }
-
-        // Xシェア
-        function shareToX() {
-            const resultType = sessionStorage.getItem('resultType') || '祭壇建築士タイプ';
-            const text = `私のオタク部屋タイプは【${resultType}】でした！ おすすめの山崎実業はコレ！ #山崎実業診断 #オタク収納`;
-            const url = 'https://yamazaki-diagnosis.vercel.app';
-            const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-            window.open(shareUrl, '_blank', 'width=600,height=400');
-        }
-
-        // リスタート
-        function restartQuiz() {
-            currentQuestion = 0;
-            answers = { A: 0, B: 0, C: 0, D: 0 };
-            document.getElementById('result-screen').classList.add('hidden');
-            document.getElementById('start-screen').classList.remove('hidden');
-        }
-    </script>
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
 
 </body>
 </html>
