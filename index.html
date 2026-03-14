@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
@@ -17,241 +16,238 @@
             --red: #c0392b;
         }
 
-```
-    * { box-sizing: border-box; }
+        * { box-sizing: border-box; }
 
-    body {
-        font-family: 'Noto Sans JP', sans-serif;
-        background-color: var(--paper);
-        color: var(--ink);
-        min-height: 100vh;
-    }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            min-height: 100vh;
+        }
 
-    /* ── ノイズテクスチャ背景 ── */
-    body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-        pointer-events: none;
-        z-index: 0;
-    }
+        /* ── ノイズテクスチャ背景 ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    .screen { position: relative; z-index: 1; }
+        .screen { position: relative; z-index: 1; }
 
-    /* ── タイポグラフィ ── */
-    .font-display { font-family: 'Bebas Neue', sans-serif; }
+        /* ── タイポグラフィ ── */
+        .font-display { font-family: 'Bebas Neue', sans-serif; }
 
-    /* ── カード ── */
-    .card {
-        background: #fff;
-        border: 1.5px solid #e0ddd6;
-        border-radius: 4px;
-        box-shadow: 6px 6px 0px #0a0a0a14;
-    }
+        /* ── カード ── */
+        .card {
+            background: #fff;
+            border: 1.5px solid #e0ddd6;
+            border-radius: 4px;
+            box-shadow: 6px 6px 0px #0a0a0a14;
+        }
 
-    /* ── 選択肢ボタン ── */
-    .opt-btn {
-        display: block;
-        width: 100%;
-        text-align: left;
-        background: #fff;
-        border: 1.5px solid #d0cdc6;
-        border-radius: 4px;
-        padding: 1rem 1.25rem;
-        font-family: 'Noto Sans JP', sans-serif;
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: var(--ink);
-        cursor: pointer;
-        transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.12s;
-        line-height: 1.5;
-    }
-    .opt-btn:hover {
-        background: var(--ink);
-        color: #fff;
-        border-color: var(--ink);
-        transform: translate(-2px, -2px);
-        box-shadow: 4px 4px 0 #0a0a0a80;
-    }
-    .opt-btn:active {
-        transform: translate(0, 0);
-        box-shadow: none;
-    }
+        /* ── 選択肢ボタン ── */
+        .opt-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: #fff;
+            border: 1.5px solid #d0cdc6;
+            border-radius: 4px;
+            padding: 1rem 1.25rem;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.12s;
+            line-height: 1.5;
+        }
+        .opt-btn:hover {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink);
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #0a0a0a80;
+        }
+        .opt-btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
 
-    /* ── プログレスバー ── */
-    .progress-track {
-        height: 3px;
-        background: #e0ddd6;
-        border-radius: 0;
-        overflow: visible;
-    }
-    .progress-fill {
-        height: 100%;
-        background: var(--ink);
-        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
+        /* ── プログレスバー ── */
+        .progress-track {
+            height: 3px;
+            background: #e0ddd6;
+            border-radius: 0;
+            overflow: visible;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--ink);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-    /* ── フェードイン ── */
-    .fade-in {
-        animation: fadein 0.35s ease both;
-    }
-    @keyframes fadein {
-        from { opacity: 0; transform: translateY(16px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
+        /* ── フェードイン ── */
+        .fade-in {
+            animation: fadein 0.35s ease both;
+        }
+        @keyframes fadein {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
 
-    /* ── 結果バッジ ── */
-    .type-badge {
-        display: inline-block;
-        background: var(--ink);
-        color: #fff;
-        font-family: 'Bebas Neue', sans-serif;
-        font-size: 1.1rem;
-        letter-spacing: 0.06em;
-        padding: 0.25rem 0.75rem;
-        border-radius: 2px;
-    }
+        /* ── 結果バッジ ── */
+        .type-badge {
+            display: inline-block;
+            background: var(--ink);
+            color: #fff;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2px;
+        }
 
-    /* ── Amazonボタン ── */
-    .btn-amazon {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: #FF9900;
-        color: var(--ink);
-        font-weight: 900;
-        font-size: 0.95rem;
-        padding: 0.85rem 1.75rem;
-        border-radius: 4px;
-        border: 1.5px solid #cc7700;
-        text-decoration: none;
-        transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
-        box-shadow: 3px 3px 0 #0a0a0a30;
-    }
-    .btn-amazon:hover {
-        background: #e68a00;
-        transform: translate(-2px, -2px);
-        box-shadow: 5px 5px 0 #0a0a0a40;
-    }
+        /* ── Amazonボタン ── */
+        .btn-amazon {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #FF9900;
+            color: var(--ink);
+            font-weight: 900;
+            font-size: 0.95rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 4px;
+            border: 1.5px solid #cc7700;
+            text-decoration: none;
+            transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+            box-shadow: 3px 3px 0 #0a0a0a30;
+        }
+        .btn-amazon:hover {
+            background: #e68a00;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 #0a0a0a40;
+        }
 
-    /* ── Xボタン ── */
-    .btn-x {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        background: var(--ink);
-        color: #fff;
-        font-weight: 900;
-        font-size: 1rem;
-        padding: 0.9rem 2rem;
-        border-radius: 4px;
-        border: none;
-        cursor: pointer;
-        width: 100%;
-        transition: transform 0.12s, box-shadow 0.12s;
-        box-shadow: 3px 3px 0 #0a0a0a50;
-    }
-    .btn-x:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: 5px 5px 0 #0a0a0a60;
-    }
+        /* ── Xボタン ── */
+        .btn-x {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1rem;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.12s, box-shadow 0.12s;
+            box-shadow: 3px 3px 0 #0a0a0a50;
+        }
+        .btn-x:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 #0a0a0a60;
+        }
 
-    /* ── やり直しボタン ── */
-    .btn-retry {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        background: transparent;
-        color: var(--ink);
-        font-weight: 700;
-        font-size: 0.9rem;
-        padding: 0.75rem 2rem;
-        border-radius: 4px;
-        border: 1.5px solid var(--ink);
-        cursor: pointer;
-        width: 100%;
-        transition: background 0.15s, color 0.15s;
-    }
-    .btn-retry:hover {
-        background: var(--ink);
-        color: #fff;
-    }
+        /* ── やり直しボタン ── */
+        .btn-retry {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            border: 1.5px solid var(--ink);
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.15s, color 0.15s;
+        }
+        .btn-retry:hover {
+            background: var(--ink);
+            color: #fff;
+        }
 
-    /* ── スタートボタン ── */
-    .btn-start {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        background: var(--ink);
-        color: #fff;
-        font-weight: 900;
-        font-size: 1.05rem;
-        padding: 1rem 3rem;
-        border-radius: 4px;
-        border: none;
-        cursor: pointer;
-        transition: transform 0.12s, box-shadow 0.12s;
-        box-shadow: 4px 4px 0 #0a0a0a50;
-        letter-spacing: 0.05em;
-    }
-    .btn-start:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: 6px 6px 0 #0a0a0a60;
-    }
+        /* ── スタートボタン ── */
+        .btn-start {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            padding: 1rem 3rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.12s;
+            box-shadow: 4px 4px 0 #0a0a0a50;
+            letter-spacing: 0.05em;
+        }
+        .btn-start:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 #0a0a0a60;
+        }
 
-    /* ── タイプ別カラーアクセント ── */
-    .type-A .accent-line { background: #2c7a7b; }
-    .type-B .accent-line { background: #553c9a; }
-    .type-C .accent-line { background: #c05621; }
-    .type-D .accent-line { background: #2b6cb0; }
+        /* ── タイプ別カラーアクセント ── */
+        .type-A .accent-line { background: #2c7a7b; }
+        .type-B .accent-line { background: #553c9a; }
+        .type-C .accent-line { background: #c05621; }
+        .type-D .accent-line { background: #2b6cb0; }
 
-    .type-A .result-icon-bg { background: #e6fffa; border-color: #81e6d9; }
-    .type-B .result-icon-bg { background: #faf5ff; border-color: #d6bcfa; }
-    .type-C .result-icon-bg { background: #fffaf0; border-color: #fbd38d; }
-    .type-D .result-icon-bg { background: #ebf8ff; border-color: #90cdf4; }
+        .type-A .result-icon-bg { background: #e6fffa; border-color: #81e6d9; }
+        .type-B .result-icon-bg { background: #faf5ff; border-color: #d6bcfa; }
+        .type-C .result-icon-bg { background: #fffaf0; border-color: #fbd38d; }
+        .type-D .result-icon-bg { background: #ebf8ff; border-color: #90cdf4; }
 
-    .result-icon-bg {
-        width: 90px;
-        height: 90px;
-        border-radius: 50%;
-        border: 2px solid;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2.5rem;
-        margin: 0 auto 1rem;
-    }
+        .result-icon-bg {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+        }
 
-    /* ── 区切り線 ── */
-    .divider {
-        border: none;
-        border-top: 1.5px solid #e0ddd6;
-        margin: 1.5rem 0;
-    }
+        /* ── 区切り線 ── */
+        .divider {
+            border: none;
+            border-top: 1.5px solid #e0ddd6;
+            margin: 1.5rem 0;
+        }
 
-    /* ── 商品タグ ── */
-    .product-tag {
-        display: inline-block;
-        background: #f0ede8;
-        border: 1px solid #d0cdc6;
-        border-radius: 2px;
-        padding: 0.2rem 0.6rem;
-        font-size: 0.78rem;
-        font-weight: 700;
-        margin: 0.2rem;
-    }
+        /* ── 商品タグ ── */
+        .product-tag {
+            display: inline-block;
+            background: #f0ede8;
+            border: 1px solid #d0cdc6;
+            border-radius: 2px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin: 0.2rem;
+        }
 
-    /* ── レスポンシブ ── */
-    @media (max-width: 640px) {
-        .btn-start { padding: 0.9rem 2rem; }
-    }
-</style>
-```
-
+        /* ── レスポンシブ ── */
+        @media (max-width: 640px) {
+            .btn-start { padding: 0.9rem 2rem; }
+        }
+    </style>
 </head>
 
 <body>
@@ -259,133 +255,123 @@
 <!-- ════════════════════════════════════════
      スタート画面
 ════════════════════════════════════════ -->
-
 <div id="start-screen" class="screen min-h-screen flex items-center justify-center px-4 py-12">
     <div class="w-full max-w-xl">
         <div class="card p-8 md:p-12 fade-in">
 
-```
-        <!-- ヘッダー -->
-        <div class="text-center mb-8">
-            <h1 class="font-display text-5xl md:text-6xl leading-none mb-2 tracking-wide">OTAKU ROOM<br>TYPE DIAGNOSIS</h1>
-            <p class="text-xl font-black mt-2">オタク部屋タイプ診断</p>
-            <div class="w-12 h-[2px] bg-black mx-auto mt-4"></div>
-        </div>
+            <!-- ヘッダー -->
+            <div class="text-center mb-8">
+                <h1 class="font-display text-5xl md:text-6xl leading-none mb-2 tracking-wide">OTAKU ROOM<br>TYPE DIAGNOSIS</h1>
+                <p class="text-xl font-black mt-2">オタク部屋タイプ診断</p>
+                <p class="text-xs text-gray-400 mt-3 leading-relaxed">Amazonのアソシエイトとして、<br class="md:hidden">オタクの便利ツール開発場は適格販売により収入を得ています。</p>
+                <div class="w-12 h-[2px] bg-black mx-auto mt-4"></div>
+            </div>
 
-        <!-- 説明 -->
-        <div class="bg-gray-50 border border-gray-200 rounded p-5 mb-8 text-sm leading-relaxed text-gray-700 space-y-2">
-            <p>🛍️ グッズが増えすぎて床が見えない…でも推しのためなら仕方ない…</p>
-            <p>🧹 そんなあなたの部屋を救う<strong>オシャレ収納アイテム</strong>を診断します。</p>
-            <p class="text-gray-400 text-xs mt-3 pt-3 border-t border-gray-200">⏱️ 全8問・約2分 / 辛辣さMAX・愛もMAX</p>
-        </div>
+            <!-- 説明 -->
+            <div class="bg-gray-50 border border-gray-200 rounded p-5 mb-8 text-sm leading-relaxed text-gray-700 space-y-2">
+                <p>🛍️ グッズが増えすぎて床が見えない…でも推しのためなら仕方ない…</p>
+                <p>🧹 そんなあなたの部屋を救う<strong>オシャレ収納アイテム</strong>を診断します。</p>
+                <p class="text-gray-400 text-xs mt-3 pt-3 border-t border-gray-200">⏱️ 全8問・約2分 / 辛辣さMAX・愛もMAX</p>
+            </div>
 
-        <div class="text-center">
-            <button onclick="startQuiz()" class="btn-start">
-                診断スタート →
-            </button>
-        </div>
+            <div class="text-center">
+                <button onclick="startQuiz()" class="btn-start">
+                    診断スタート →
+                </button>
+            </div>
 
+        </div>
     </div>
-</div>
-```
-
 </div>
 
 <!-- ════════════════════════════════════════
      質問画面
 ════════════════════════════════════════ -->
-
 <div id="quiz-screen" class="screen hidden min-h-screen flex items-center justify-center px-4 py-12">
     <div class="w-full max-w-xl">
 
-```
-    <!-- プログレス -->
-    <div class="mb-6">
-        <div class="flex justify-between items-baseline mb-2">
-            <span class="font-display text-2xl" id="q-num">Q.1</span>
-            <span class="text-xs text-gray-400 font-bold" id="q-fraction">1 / 8</span>
+        <!-- プログレス -->
+        <div class="mb-6">
+            <div class="flex justify-between items-baseline mb-2">
+                <span class="font-display text-2xl" id="q-num">Q.1</span>
+                <span class="text-xs text-gray-400 font-bold" id="q-fraction">1 / 8</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-bar" style="width:0%"></div>
+            </div>
         </div>
-        <div class="progress-track">
-            <div class="progress-fill" id="progress-bar" style="width:0%"></div>
+
+        <!-- 質問カード -->
+        <div class="card p-7 md:p-9 fade-in" id="quiz-card">
+            <h2 id="question-text" class="text-lg md:text-xl font-black mb-7 leading-snug"></h2>
+            <div id="options-container" class="space-y-3"></div>
         </div>
+
     </div>
-
-    <!-- 質問カード -->
-    <div class="card p-7 md:p-9 fade-in" id="quiz-card">
-        <h2 id="question-text" class="text-lg md:text-xl font-black mb-7 leading-snug"></h2>
-        <div id="options-container" class="space-y-3"></div>
-    </div>
-
-</div>
-```
-
 </div>
 
 <!-- ════════════════════════════════════════
      結果画面
 ════════════════════════════════════════ -->
-
 <div id="result-screen" class="screen hidden min-h-screen flex items-center justify-center px-4 py-12">
     <div class="w-full max-w-2xl">
         <div class="card p-7 md:p-10 fade-in" id="result-card">
 
-```
-        <!-- ラベル -->
-        <p class="text-xs font-bold tracking-[0.25em] text-gray-400 uppercase mb-5 text-center">診断結果 — RESULT</p>
+            <!-- ラベル -->
+            <p class="text-xs font-bold tracking-[0.25em] text-gray-400 uppercase mb-5 text-center">診断結果 — RESULT</p>
 
-        <!-- アクセントライン -->
-        <div class="accent-line h-1 w-16 mx-auto mb-7 rounded-full"></div>
+            <!-- アクセントライン -->
+            <div class="accent-line h-1 w-16 mx-auto mb-7 rounded-full"></div>
 
-        <!-- アイコン＆タイプ名 -->
-        <div class="text-center mb-6">
-            <div class="result-icon-bg"><span id="result-emoji"></span></div>
-            <div class="mb-2">
-                <span class="type-badge" id="result-badge">Aタイプ</span>
+            <!-- アイコン＆タイプ名 -->
+            <div class="text-center mb-6">
+                <div class="result-icon-bg"><span id="result-emoji"></span></div>
+                <div class="mb-2">
+                    <span class="type-badge" id="result-badge">Aタイプ</span>
+                </div>
+                <h2 id="result-type" class="text-2xl md:text-3xl font-black mt-2 leading-tight"></h2>
+                <p id="result-subtitle" class="text-gray-500 text-sm font-bold mt-1"></p>
             </div>
-            <h2 id="result-type" class="text-2xl md:text-3xl font-black mt-2 leading-tight"></h2>
-            <p id="result-subtitle" class="text-gray-500 text-sm font-bold mt-1"></p>
+
+            <hr class="divider">
+
+            <!-- 説明文 -->
+            <div class="text-sm md:text-base leading-relaxed text-gray-800 space-y-3 mb-6" id="result-description"></div>
+
+            <hr class="divider">
+
+            <!-- おすすめ商品 -->
+            <div class="mb-7">
+                <p class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-3">🏆 あなたへのおすすめ</p>
+                <p class="font-black text-base mb-3" id="result-product-name"></p>
+                <div id="product-tags" class="mb-5"></div>
+                <a id="amazon-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-amazon">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.1.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 0 1-4.445.572c-2.557 0-5.004-.51-7.34-1.53-1.164-.51-2.232-1.15-3.204-1.92-.27-.214-.306-.376-.12-.58zm6.97-6.28a2.235 2.235 0 0 1 .467-1.49c.327-.42.786-.7 1.375-.84l1.293-.288c.047-.012.192-.04.435-.09.244-.05.408-.098.492-.145v-.41c0-.53-.088-.896-.265-1.1-.177-.204-.463-.306-.856-.306-.29 0-.54.08-.75.24-.21.16-.34.39-.39.688l-1.77-.195c.106-.603.42-1.06.944-1.37.523-.31 1.143-.465 1.858-.465.776 0 1.398.198 1.865.592.467.394.7.975.7 1.742v3.248c0 .408.04.784.122 1.128H9.68a2.9 2.9 0 0 1-.094-.7c-.2.26-.46.465-.787.618-.327.153-.682.23-1.066.23-.6 0-1.074-.172-1.42-.516-.344-.344-.516-.79-.516-1.34zm2.04-.195c.266 0 .5-.063.704-.19.203-.127.36-.3.47-.52.11-.22.165-.462.165-.728v-.418c-.11.062-.267.118-.47.168l-.563.126c-.275.062-.48.155-.616.278a.6.6 0 0 0-.207.47c0 .214.063.376.19.487.126.11.3.165.52.165l.006-.04zM18.24 12.01l-1.793.248c-.048-.295-.17-.52-.368-.676-.198-.155-.462-.232-.79-.232-.394 0-.705.09-.932.27-.226.182-.34.444-.34.788 0 .306.1.537.298.693.2.155.524.268.973.34l.808.13c.79.124 1.368.37 1.735.74.366.37.55.864.55 1.483 0 .56-.145 1.04-.435 1.44a2.75 2.75 0 0 1-1.206.918c-.516.213-1.104.32-1.763.32-.97 0-1.74-.21-2.313-.63-.572-.42-.906-1.02-.998-1.8l1.9-.22c.067.367.228.644.484.83.256.185.596.278 1.02.278.435 0 .78-.092 1.035-.277.256-.185.384-.44.384-.762 0-.285-.098-.507-.295-.663-.197-.157-.504-.267-.92-.33l-.77-.12c-.786-.12-1.36-.372-1.72-.758-.36-.385-.54-.88-.54-1.484 0-.55.14-1.02.418-1.405.28-.386.664-.678 1.155-.877.49-.2 1.055-.3 1.692-.3.934 0 1.67.202 2.205.607.536.405.855.985.957 1.74z"/>
+                    </svg>
+                    Amazonで今すぐチェック →
+                </a>
+            </div>
+
+            <hr class="divider">
+
+            <!-- シェア＆やり直し -->
+            <div class="space-y-3">
+                <button onclick="shareToX()" class="btn-x">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    Xで結果をポストする
+                </button>
+                <button onclick="restartQuiz()" class="btn-retry">
+                    ↺ もう一度診断する
+                </button>
+            </div>
+
         </div>
-
-        <hr class="divider">
-
-        <!-- 説明文 -->
-        <div class="text-sm md:text-base leading-relaxed text-gray-800 space-y-3 mb-6" id="result-description"></div>
-
-        <hr class="divider">
-
-        <!-- おすすめ商品 -->
-        <div class="mb-7">
-            <p class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-3">🏆 あなたへのおすすめ</p>
-            <p class="font-black text-base mb-3" id="result-product-name"></p>
-            <div id="product-tags" class="mb-5"></div>
-            <a id="amazon-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-amazon">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.1.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 0 1-4.445.572c-2.557 0-5.004-.51-7.34-1.53-1.164-.51-2.232-1.15-3.204-1.92-.27-.214-.306-.376-.12-.58zm6.97-6.28a2.235 2.235 0 0 1 .467-1.49c.327-.42.786-.7 1.375-.84l1.293-.288c.047-.012.192-.04.435-.09.244-.05.408-.098.492-.145v-.41c0-.53-.088-.896-.265-1.1-.177-.204-.463-.306-.856-.306-.29 0-.54.08-.75.24-.21.16-.34.39-.39.688l-1.77-.195c.106-.603.42-1.06.944-1.37.523-.31 1.143-.465 1.858-.465.776 0 1.398.198 1.865.592.467.394.7.975.7 1.742v3.248c0 .408.04.784.122 1.128H9.68a2.9 2.9 0 0 1-.094-.7c-.2.26-.46.465-.787.618-.327.153-.682.23-1.066.23-.6 0-1.074-.172-1.42-.516-.344-.344-.516-.79-.516-1.34zm2.04-.195c.266 0 .5-.063.704-.19.203-.127.36-.3.47-.52.11-.22.165-.462.165-.728v-.418c-.11.062-.267.118-.47.168l-.563.126c-.275.062-.48.155-.616.278a.6.6 0 0 0-.207.47c0 .214.063.376.19.487.126.11.3.165.52.165l.006-.04zM18.24 12.01l-1.793.248c-.048-.295-.17-.52-.368-.676-.198-.155-.462-.232-.79-.232-.394 0-.705.09-.932.27-.226.182-.34.444-.34.788 0 .306.1.537.298.693.2.155.524.268.973.34l.808.13c.79.124 1.368.37 1.735.74.366.37.55.864.55 1.483 0 .56-.145 1.04-.435 1.44a2.75 2.75 0 0 1-1.206.918c-.516.213-1.104.32-1.763.32-.97 0-1.74-.21-2.313-.63-.572-.42-.906-1.02-.998-1.8l1.9-.22c.067.367.228.644.484.83.256.185.596.278 1.02.278.435 0 .78-.092 1.035-.277.256-.185.384-.44.384-.762 0-.285-.098-.507-.295-.663-.197-.157-.504-.267-.92-.33l-.77-.12c-.786-.12-1.36-.372-1.72-.758-.36-.385-.54-.88-.54-1.484 0-.55.14-1.02.418-1.405.28-.386.664-.678 1.155-.877.49-.2 1.055-.3 1.692-.3.934 0 1.67.202 2.205.607.536.405.855.985.957 1.74z"/>
-                </svg>
-                Amazonで今すぐチェック →
-            </a>
-        </div>
-
-        <hr class="divider">
-
-        <!-- シェア＆やり直し -->
-        <div class="space-y-3">
-            <button onclick="shareToX()" class="btn-x">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-                Xで結果をポストする
-            </button>
-            <button onclick="restartQuiz()" class="btn-retry">
-                ↺ もう一度診断する
-            </button>
-        </div>
-
     </div>
 </div>
-```
 
-</div>
 
 <script>
 // ══════════════════════════════════════════════════
